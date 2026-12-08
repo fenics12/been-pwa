@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Мої країни">
+<meta name="theme-color" content="#0b1d2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Мої країни</title>
+</head>
+<body>
+<main>
+  <section id="tab-map" class="tab active">
+    <div id="mapwrap"><svg id="map" viewBox="0 0 1800 900" preserveAspectRatio="xMidYMid meet"><g id="world"></g></svg>
+      <div class="legend"><span><i class="dot been"></i>був</span><span><i class="dot want"></i>хочу</span></div>
+      <div class="mapstat" id="mapstat"></div>
+      <button id="reset" class="fab" aria-label="Скинути масштаб">⤢</button>
+    </div>
+  </section>
+  <section id="tab-list" class="tab">
+    <div class="searchbar"><input id="q" type="search" placeholder="Пошук країни" autocomplete="off">
+      <div class="seg" id="filter"><button data-f="all" class="on">Усі</button><button data-f="1">Був</button><button data-f="2">Хочу</button></div></div>
+    <ul id="list"></ul>
+  </section>
+  <section id="tab-stats" class="tab">
+    <div class="statwrap">
+      <div class="big"><b id="sBeen">0</b><span>країн відвідано</span></div>
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rbg"/><circle id="rfg" cx="60" cy="60" r="52" class="rfg"/></svg><b id="sPct">0%</b></div>
+      <div class="row2"><div><b id="sWant">0</b><span>хочу поїхати</span></div><div><b id="sCont">0</b><span>континентів</span></div></div>
+      <h3>За континентами</h3><div id="bars"></div>
+      <div class="actions">
+        <button id="share" class="btn">Поділитися картинкою</button>
+        <button id="export" class="btn ghost">Зберегти дані</button>
+        <button id="import" class="btn ghost">Завантажити дані</button>
+        <input id="file" type="file" accept="application/json" hidden>
+      </div>
+      <p class="hint" id="hint"></p>
+    </div>
+  </section>
+</main>
+<nav>
+  <button data-t="map" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Мапа</button>
+  <button data-t="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Країни</button>
+  <button data-t="stats"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Статистика</button>
+</nav>
+<div id="sheet" hidden><div class="card"><h2 id="shName"></h2><p id="shCont"></p>
+  <div class="three"><button data-s="1" class="btn been">Був</button><button data-s="2" class="btn want">Хочу</button><button data-s="0" class="btn ghost">Скинути</button></div></div></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
